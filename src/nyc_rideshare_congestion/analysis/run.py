@@ -19,7 +19,7 @@ import duckdb
 
 from nyc_rideshare_congestion import config
 
-from . import estimate, extended, figures, prechecks, stop_rules, zones
+from . import estimate, extended, figures, prechecks, robustness, stop_rules, zones
 from .bootstrap import zone_weights
 from .calendar import parse_dates
 from .panel import Cube, build_month, load_cube
@@ -164,14 +164,7 @@ def run_estimate(
     return out
 
 
-def run_extended(
-    con: duckdb.DuckDBPyConnection,
-    paths: config.Paths,
-    p: dict[str, Any],
-    img_dir: Path = IMG_DIR,
-) -> dict[str, Any]:
-    """The longer window (ADR 0009): its stop rules first, then the estimate."""
-    groups = zones.groups_from_params(p)
+def _loaded_months(con: duckdb.DuckDBPyConnection) -> list[str]:
     loaded = [
         f"{int(k) // 100:04d}-{int(k) % 100:02d}"
         for (k,) in con.execute(
@@ -180,6 +173,18 @@ def run_extended(
     ]
     if not loaded:
         raise FileNotFoundError("the panel is empty; run `nrc panel` first")
+    return loaded
+
+
+def run_extended(
+    con: duckdb.DuckDBPyConnection,
+    paths: config.Paths,
+    p: dict[str, Any],
+    img_dir: Path = IMG_DIR,
+) -> dict[str, Any]:
+    """The longer window (ADR 0009): its stop rules first, then the estimate."""
+    groups = zones.groups_from_params(p)
+    loaded = _loaded_months(con)
     months = config.months(config.FIRST_MONTH, loaded[-1])
     stops = stop_rules.run(con, extended.stop_rule_params(p), groups, paths, months)
     stops["months"] = [months[0], months[-1]]
@@ -205,6 +210,25 @@ def run_extended(
     return out
 
 
+def run_robustness(
+    con: duckdb.DuckDBPyConnection, paths: config.Paths, p: dict[str, Any]
+) -> dict[str, Any]:
+    """Part 3's headline on other comparison groups (needs `nrc extended` to have passed)."""
+    groups = zones.groups_from_params(p)
+    stops_file = paths.reports / "extended_stop_rules.json"
+    if (
+        not stops_file.exists()
+        or json.loads(stops_file.read_text(encoding="utf-8"))["result"] != "pass"
+    ):
+        raise FileNotFoundError("run `nrc extended` first; its stop rules must pass")
+    months = config.months(config.FIRST_MONTH, _loaded_months(con)[-1])
+    first = date.fromisoformat(months[0] + "-01")
+    last = prechecks.month_days(months[-1])[-1]
+    out = robustness.run_robustness(load_cube(con, groups, first, last), p, groups)
+    write_json(out, paths.reports / "extended_robustness.json")
+    return out
+
+
 def main(
     command: str, paths: config.Paths, con: duckdb.DuckDBPyConnection, months: list[str] | None
 ) -> int:
@@ -225,6 +249,9 @@ def main(
         result = run_prechecks(con, paths, p, img_dir)
         print(json.dumps(_round(result), indent=2))
         return config.EXIT_OK if result["stop_rules"] == "pass" else config.EXIT_FAILED
+    if command == "robustness":
+        print(json.dumps(_round(run_robustness(con, paths, p)), indent=2))
+        return config.EXIT_OK
     if command == "extended":
         out = run_extended(con, paths, p, img_dir)
     else:

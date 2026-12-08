@@ -18,6 +18,9 @@ git tag.
   the pre-trend check, the check one year earlier and the main estimate, as
   `docs/eval_plan.md` fixes them. ADR 0008 records how the code reads the open points.
 - The Part 2 result in the README, with its checks and the weekly chart.
+- `nrc robustness`: the Part 3 headline on Manhattan-only, Brooklyn-only and
+  without-the-busiest comparison groups, and with one zone dropped at a time. Output in
+  `reports/extended_robustness.json`, tests in `tests/test_robustness.py`.
 
 ### Changed
 

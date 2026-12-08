@@ -40,6 +40,14 @@ one line by hand, add the comment `<!-- not-a-claim -->` to it.
 | Part 3, exploratory, 2026 against 2025, wider interval | 10.9% lower (12.8% to 9.2% lower) | `reports/extended.json#second_fee_year.outcomes.trips_per_day_both_platforms` | `uv run nrc extended` |
 | Part 3, smallest effect of interest | 3% | `reports/extended.json#verdict` | `uv run nrc extended` |
 | Part 3 bootstrap rounds | 2,000 | `reports/extended.json#bootstrap` | `uv run nrc extended` |
+| Robustness, all 83 comparison zones, triple difference (repeats the headline) | 1.4% lower (2.7% lower to 0.2% higher) | `reports/extended_robustness.json#comparison_groups.all_comparison_zones` | `uv run nrc robustness` |
+| Robustness, Manhattan comparison zones only (22), wider interval | 0.9% lower (2.5% lower to 0.8% higher) | `reports/extended_robustness.json#comparison_groups.manhattan_comparison_zones_only` | `uv run nrc robustness` |
+| Robustness, Brooklyn comparison zones only (61), wider interval | 1.5% lower (3.0% lower to 0.1% higher) | `reports/extended_robustness.json#comparison_groups.brooklyn_comparison_zones_only` | `uv run nrc robustness` |
+| Robustness, without the five busiest comparison zones (78), wider interval | 1.1% lower (2.5% lower to 0.5% higher) | `reports/extended_robustness.json#comparison_groups.without_the_five_busiest_comparison_zones` | `uv run nrc robustness` |
+| Robustness, dropping one toll-zone drop-off zone at a time, range of the estimate | 1.1% to 1.7% lower | `reports/extended_robustness.json#leave_one_treated_zone_out` | `uv run nrc robustness` |
+| Robustness, all comparison zones, count | 83 | `reports/extended_robustness.json#comparison_groups.all_comparison_zones.control_zones` | `uv run nrc robustness` |
+| Robustness, comparison zones left after dropping the five busiest | 78 | `reports/extended_robustness.json#comparison_groups.without_the_five_busiest_comparison_zones.control_zones` | `uv run nrc robustness` |
+| Robustness, dropping one comparison zone at a time, range of the estimate | 1.3% to 1.5% lower | `reports/extended_robustness.json#leave_one_comparison_zone_out` | `uv run nrc robustness` |
 
 Example row, for the format only:
 `| Test AUC | 0.58 (0.55 to 0.61) | reports/metrics.json#auc | make eval |`

@@ -72,6 +72,7 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("prechecks", help="stop rules, pre-trend check and the check a year earlier")
     sub.add_parser("estimate", help="the main estimate, its checks and reports/estimate.json")
     sub.add_parser("extended", help="the longer window, year over year (ADR 0009)")
+    sub.add_parser("robustness", help="Part 3 headline on other comparison groups, zone by zone")
     sub.add_parser("site", help="build the static one-page site in site/ from the reports")
     sub.add_parser("benchmark", help="time the transforms in DuckDB and PySpark on 3 months")
     return parser
@@ -223,7 +224,7 @@ def main(
             return config.EXIT_OK
         if args.command == "time-index":
             return run_time_index(paths, con)
-        if args.command in ("panel", "prechecks", "estimate", "extended"):
+        if args.command in ("panel", "prechecks", "estimate", "extended", "robustness"):
             from nyc_rideshare_congestion.analysis import run as analysis
 
             return analysis.main(args.command, paths, con, getattr(args, "month", None))

@@ -22,6 +22,7 @@ Facts to look up: commands, files and settings.
 | `nrc prechecks` | Runs the stop rules, the pre-trend check and the check one year earlier |
 | `nrc estimate` | Runs the main estimate in `docs/eval_plan.md` |
 | `nrc extended` | Runs the longer window, compared year over year (ADR 0009) |
+| `nrc robustness` | Reruns the Part 3 headline on other comparison groups and drops one zone at a time (ADR 0010) |
 
 ## Output files
 
