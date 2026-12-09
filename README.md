@@ -17,6 +17,14 @@ interval from 2.7% lower to 0.2% higher. The data rule out a change larger than 
 either direction. They cannot tell a small fall from no change at all.
 <!-- headline-finding:end -->
 
+| Trips into the toll zone against the comparison zones | Change | 95% interval |
+|---|---|---|
+| 2025 against 2024 (first toll year) | 6.7% lower | 7.8% to 5.6% lower |
+| 2024 against 2023 (no toll, the check) | 5.4% lower | 6.4% to 4.5% lower |
+| Headline: the first gap minus the second | 1.4% lower | 2.7% lower to 0.2% higher |
+
+![Monthly change in trips into the toll zone against the comparison zones, each month against the same month a year earlier](docs/img/event_study_monthly.png)
+
 ## Try it
 
 You need [uv](https://docs.astral.sh/uv/). The demo downloads nothing and needs no keys.
@@ -175,13 +183,32 @@ writes `reports/extended.json`.
 - Secondary outcomes (fares, trip time, the Lyft share, each platform alone) are in
   `reports/extended.json`. Their checks a year earlier fail too, so none is a finding.
 
-![Monthly change in trips into the toll zone against the comparison zones, each month against the same month a year earlier](docs/img/event_study_monthly.png)
-
-What to notice: the grey points, from 2024, sit close to the 5.4% fall from the check a
+What to notice in the chart at the top: the grey points, from 2024, sit close to the 5.4% fall from the check a
 year earlier, although neither year had the toll. The orange points, the first toll
 year, sit only a little lower. The fall in early 2026 came when both years had the
 toll, so the toll's start does not explain it.
 <!-- headline-result-longer:end -->
+
+#### Does the headline hold with other comparison zones?
+
+The headline uses all 83 comparison zones. `nrc robustness` reruns it with the same
+windows, bootstrap rounds and seed on other comparison groups. The first row repeats
+the headline exactly. Intervals are the wider of the two, which is the one that draws
+zones. The command writes `reports/extended_robustness.json`.
+
+<!-- robustness:start -->
+| Comparison zones used | Zones | Triple difference | 95% interval |
+|---|---|---|---|
+| All (the headline) | 83 | 1.4% lower | 2.7% lower to 0.2% higher |
+| Manhattan only | 22 | 0.9% lower | 2.5% lower to 0.8% higher |
+| Brooklyn only | 61 | 1.5% lower | 3.0% lower to 0.1% higher |
+| Without the five busiest | 78 | 1.1% lower | 2.5% lower to 0.5% higher |
+
+Dropping one toll-zone drop-off zone at a time moves the estimate between 1.1% and
+1.7% lower. Dropping one comparison zone at a time moves it between 1.3% and 1.5% lower.
+No single zone drives the result. All four intervals hold zero. The Brooklyn-only
+interval reaches the plan's 3% line, so that group alone could not rule out a 3% fall.
+<!-- robustness:end -->
 
 ## How I worked
 
@@ -330,20 +357,23 @@ Ranked by how much each could change what the data says. The full list is in
 4. The pre-trend check passes by a small margin: a drift of 0.0139 log points, against a
    line of 0.015. The slope's interval leaves out zero, so the two groups were already
    moving apart slowly.
-5. The interval that draws whole weeks is much wider than the one that draws zones.
+5. The other comparison groups in the robustness table were picked after the headline
+   was known, and they reuse the same single earlier pair of years. They test the
+   choice of comparison zones, not the main assumption in item 1.
+6. The interval that draws whole weeks is much wider than the one that draws zones.
    Shocks that hit every zone on the same days, such as weather, are a large part of
    the noise.
-6. The rules catch only values that cannot be true, such as negative fares or a
+7. The rules catch only values that cannot be true, such as negative fares or a
    drop-off before the pickup. Values that are possible but strange, such as a very
    long trip with a normal fare, are kept.
-7. The quarantine numbers describe the files as the TLC published them on the download
+8. The quarantine numbers describe the files as the TLC published them on the download
    dates in `reports/load_log.json`. If the TLC fixes a file later, a reload with
    `--backfill` is needed, and the numbers will change.
-8. Everything runs on one laptop in DuckDB, with a memory cap of 2 GB. On the full
+9. Everything runs on one laptop in DuckDB, with a memory cap of 2 GB. On the full
    fact table, building the timed index ran out of memory. The index was timed on a
    three-month slice instead, as [ADR 0007](docs/decisions/0007-transforms-check-and-index.md)
    records. Those timings are single-machine numbers.
-9. The tables have no foreign key clauses, because DuckDB foreign keys block the
+10. The tables have no foreign key clauses, because DuckDB foreign keys block the
    reload deletes. `nrc check` tests every fact key against its dimension instead, but the database itself does
    not stop an orphan key.
 
