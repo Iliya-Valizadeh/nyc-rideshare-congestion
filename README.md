@@ -8,7 +8,7 @@ The question: on January 5, 2025, New York started charging a toll to drive into
 lower Manhattan. Did Uber and Lyft trips into that area change, compared with trips
 into other zones?
 
-<!-- headline-finding:start. Replace this paragraph with the Part 2 estimate, its interval and the zones it is compared with, once the analysis has run. Each number needs a CLAIMS.md row. -->
+<!-- headline-finding:start -->
 What I found: compared with the year before, trips into the toll zone fell 6.7% more
 than trips into the comparison zones in 2025. But in 2024, with no toll, the same
 comparison already showed a 5.4% fall. Trips into the zone had been slipping for a
@@ -125,7 +125,7 @@ with a [cluster bootstrap](docs/glossary.md#cluster-bootstrap) by zone: 2,000 ro
 with the seed 20250105. Each interval below is the wider of the plan's two intervals.
 The commands are `nrc panel`, `nrc prechecks` and `nrc estimate`, then `make eval`.
 
-<!-- headline-result:start. Fill from the Part 2 analysis output. Each number needs a CLAIMS.md row. Use the wording the "What the memo may say" table in docs/eval_plan.md allows. -->
+<!-- headline-result:start -->
 - Plain estimate. Uber and Lyft trips per day into the zone changed 7.8% more than
   trips into the comparison zones: 7.8% lower, with a 95% interval of 10.3% to 4.6%
   lower. This number mixes the toll with the season, so it is not the headline.
