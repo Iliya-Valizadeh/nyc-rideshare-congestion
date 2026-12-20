@@ -4,6 +4,8 @@ Did New York's congestion toll change Uber and Lyft trips into lower Manhattan? 
 
 ## In plain words
 
+The data show no clear change in trips into the toll zone from the toll: the headline is 1.4% lower, with a 95% interval from 2.7% lower to 0.2% higher.
+
 The question: on January 5, 2025, New York started charging a toll to drive into
 lower Manhattan. Did Uber and Lyft trips into that area change, compared with trips
 into other zones?
@@ -41,28 +43,17 @@ pipeline commands on them and deletes the folder. The fake rows are random with 
 fixed seed. They are not real trips and say nothing about NYC. The numbers in
 [Result](#result) do not come from the demo. They come from the real TLC files,
 loaded with `nrc load --all` (see [Run it on the real data](#run-it-on-the-real-data)).
-A shortened run looks like this:
+The full run prints each step. A shortened run looks like this:
 
 ```text
 DEMO ON A SMALL SYNTHETIC SAMPLE: two made-up months with a fixed seed, not real trips.
-It downloads nothing and finishes in seconds.
-The numbers in the README come from the real TLC files, loaded with `nrc download --all` and `nrc load --all`.
-This demo's counts say nothing about NYC.
-
-== Validate, quarantine and load: nrc load --all
-loaded 2024-12: kept 1563, quarantined 8 (NULL_REQUIRED 1, PICKUP_OUTSIDE_MONTH 1, UNKNOWN_ZONE 1, NEGATIVE_FARE 1, NEGATIVE_DISTANCE 1, IMPOSSIBLE_DURATION 1, DUPLICATE_TRIP 2), other platform 3, fact rows 1562
-loaded 2025-01: kept 1563, quarantined 8 (...), other platform 3, fact rows 1562
-
-== Load again: both months skip, no rows added: nrc load --all
+...
+loaded 2024-12: kept 1563, quarantined 8 (...), other platform 3, fact rows 1562
+...
 skip 2024-12: already loaded
-skip 2025-01: already loaded
-
-== Check the loaded months: nrc check --from 2024-12 --through 2025-01
+...
 check passed: 2 months, 2024-12 to 2025-01
-
-== Check one month past the data: this should fail: nrc check --from 2024-12 --through 2025-02
-FAIL freshness 2025-02: 0 loaded rows in load_log, expected 1
-FAIL freshness 2025-02: newest fact day 20250131 is not in the last month 2025-02
+...
 check failed: 2 problems in 2024-12 to 2025-02
 ```
 
@@ -77,6 +68,8 @@ The project has three parts. Part 1, the pipeline, has loaded all 45 monthly
 files, from January 2023 to September 2026. Part 2 is the congestion pricing study as
 first planned, over one fall and winter. Part 3 repeats it over whole years, as a dated
 amendment to the plan. Each plan was committed before its outcomes were computed.
+
+The Part 2 and Part 3 headlines use different time windows, one fall and winter against whole years, so they are not the same number.
 
 ### Part 1: where every trip row went
 
