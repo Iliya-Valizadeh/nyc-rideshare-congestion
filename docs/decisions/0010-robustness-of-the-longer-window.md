@@ -1,4 +1,4 @@
-# 0010: Robustness of the longer window to the choice of comparison zones
+# 0010: Rerunning the longer window on other comparison zones
 
 Date: 2026-12-08. Status: accepted.
 
