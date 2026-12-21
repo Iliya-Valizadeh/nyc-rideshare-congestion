@@ -350,7 +350,7 @@ Ranked by how much each could change what the data says. The full list is in
 4. The pre-trend check passes by a small margin: a drift of 0.0139 log points, against a
    line of 0.015. The slope's interval leaves out zero, so the two groups were already
    moving apart slowly.
-5. The other comparison groups in the robustness table were picked after the headline
+5. The other comparison groups in the comparison-group table were picked after the headline
    was known, and they reuse the same single earlier pair of years. They test the
    choice of comparison zones, not the main assumption in item 1.
 6. The interval that draws whole weeks is much wider than the one that draws zones.
